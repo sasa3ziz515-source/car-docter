@@ -1,0 +1,492 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+         xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+         xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+         xmlns:owl="http://www.w3.org/2002/07/owl#"
+         xml:base="http://example.org/cardoctor.owl"
+         xmlns="http://example.org/cardoctor.owl#">
+
+<owl:Ontology rdf:about="http://example.org/cardoctor.owl"/>
+
+<owl:ObjectProperty rdf:about="#hasSymptom">
+  <rdfs:domain rdf:resource="#Car"/>
+  <rdfs:range rdf:resource="#Symptom"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#needsVisit">
+  <rdfs:domain rdf:resource="#Car"/>
+  <rdfs:range rdf:resource="#Workshop"/>
+</owl:ObjectProperty>
+
+<owl:DatatypeProperty rdf:about="#engineTemp">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Car"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#batteryVoltage">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Car"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#tyrePressure">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Car"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+</owl:DatatypeProperty>
+
+<owl:Class rdf:about="#Car">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Symptom">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Workshop">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Fault">
+  <rdfs:subClassOf rdf:resource="#Car"/>
+</owl:Class>
+
+<owl:Class rdf:about="#UnsafeToDrive">
+  <rdfs:subClassOf rdf:resource="#Car"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#needsVisit"/>
+      <owl:hasValue rdf:resource="#Towing"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+</owl:Class>
+
+<owl:Class rdf:about="#WeakBattery">
+  <rdfs:subClassOf rdf:resource="#Fault"/>
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Car"/>
+        <owl:Class>
+          <owl:intersectionOf rdf:parseType="Collection">
+            <owl:Restriction>
+              <owl:onProperty rdf:resource="#hasSymptom"/>
+              <owl:hasValue rdf:resource="#NoStart"/>
+            </owl:Restriction>
+            <owl:Class>
+              <owl:unionOf rdf:parseType="Collection">
+                <owl:Restriction>
+                  <owl:onProperty rdf:resource="#hasSymptom"/>
+                  <owl:hasValue rdf:resource="#DimLights"/>
+                </owl:Restriction>
+                <owl:Restriction>
+                  <owl:onProperty rdf:resource="#batteryVoltage"/>
+                  <owl:someValuesFrom>
+                    <rdfs:Datatype>
+                      <owl:onDatatype rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+                      <owl:withRestrictions>
+                        <rdf:Description>
+                          <rdf:first>
+                            <rdf:Description>
+                              <xsd:maxExclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">12.0</xsd:maxExclusive>
+                            </rdf:Description>
+                          </rdf:first>
+                          <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                        </rdf:Description>
+                      </owl:withRestrictions>
+                    </rdfs:Datatype>
+                  </owl:someValuesFrom>
+                </owl:Restriction>
+              </owl:unionOf>
+            </owl:Class>
+          </owl:intersectionOf>
+        </owl:Class>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#needsVisit"/>
+      <owl:hasValue rdf:resource="#Electrical"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+</owl:Class>
+
+<owl:Class rdf:about="#Overheating">
+  <rdfs:subClassOf rdf:resource="#Fault"/>
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Car"/>
+        <owl:Class>
+          <owl:intersectionOf rdf:parseType="Collection">
+            <owl:Restriction>
+              <owl:onProperty rdf:resource="#hasSymptom"/>
+              <owl:hasValue rdf:resource="#LowCoolant"/>
+            </owl:Restriction>
+            <owl:Restriction>
+              <owl:onProperty rdf:resource="#engineTemp"/>
+              <owl:someValuesFrom>
+                <rdfs:Datatype>
+                  <owl:onDatatype rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+                  <owl:withRestrictions>
+                    <rdf:Description>
+                      <rdf:first>
+                        <rdf:Description>
+                          <xsd:minExclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">105</xsd:minExclusive>
+                        </rdf:Description>
+                      </rdf:first>
+                      <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                    </rdf:Description>
+                  </owl:withRestrictions>
+                </rdfs:Datatype>
+              </owl:someValuesFrom>
+            </owl:Restriction>
+          </owl:intersectionOf>
+        </owl:Class>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#needsVisit"/>
+      <owl:hasValue rdf:resource="#Cooling"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf rdf:resource="#UnsafeToDrive"/>
+</owl:Class>
+
+<owl:Class rdf:about="#WornBrakePads">
+  <rdfs:subClassOf rdf:resource="#Fault"/>
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Car"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#hasSymptom"/>
+          <owl:hasValue rdf:resource="#BrakeSqueal"/>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#needsVisit"/>
+      <owl:hasValue rdf:resource="#Brakes"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+</owl:Class>
+
+<owl:Class rdf:about="#BrakeFailureRisk">
+  <rdfs:subClassOf rdf:resource="#Fault"/>
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Car"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#hasSymptom"/>
+          <owl:hasValue rdf:resource="#SoftBrakePedal"/>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#needsVisit"/>
+      <owl:hasValue rdf:resource="#Brakes"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf rdf:resource="#UnsafeToDrive"/>
+</owl:Class>
+
+<owl:Class rdf:about="#OilProblem">
+  <rdfs:subClassOf rdf:resource="#Fault"/>
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Car"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#hasSymptom"/>
+          <owl:hasValue rdf:resource="#OilLightOn"/>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#needsVisit"/>
+      <owl:hasValue rdf:resource="#Engine"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf rdf:resource="#UnsafeToDrive"/>
+</owl:Class>
+
+<owl:Class rdf:about="#WheelImbalance">
+  <rdfs:subClassOf rdf:resource="#Fault"/>
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Car"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#hasSymptom"/>
+          <owl:hasValue rdf:resource="#Vibration"/>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#needsVisit"/>
+      <owl:hasValue rdf:resource="#Tyres"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+</owl:Class>
+
+<owl:Class rdf:about="#AlternatorFault">
+  <rdfs:subClassOf rdf:resource="#Fault"/>
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Car"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#hasSymptom"/>
+          <owl:hasValue rdf:resource="#BatteryLightOn"/>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#needsVisit"/>
+      <owl:hasValue rdf:resource="#Electrical"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+</owl:Class>
+
+<owl:Class rdf:about="#CloggedAirFilter">
+  <rdfs:subClassOf rdf:resource="#Fault"/>
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Car"/>
+        <owl:Class>
+          <owl:intersectionOf rdf:parseType="Collection">
+            <owl:Restriction>
+              <owl:onProperty rdf:resource="#hasSymptom"/>
+              <owl:hasValue rdf:resource="#LowPower"/>
+            </owl:Restriction>
+            <owl:Restriction>
+              <owl:onProperty rdf:resource="#hasSymptom"/>
+              <owl:hasValue rdf:resource="#HighFuelUse"/>
+            </owl:Restriction>
+          </owl:intersectionOf>
+        </owl:Class>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#needsVisit"/>
+      <owl:hasValue rdf:resource="#Engine"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+</owl:Class>
+
+<owl:Class rdf:about="#WornSparkPlugs">
+  <rdfs:subClassOf rdf:resource="#Fault"/>
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Car"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#hasSymptom"/>
+          <owl:hasValue rdf:resource="#Misfire"/>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#needsVisit"/>
+      <owl:hasValue rdf:resource="#Engine"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+</owl:Class>
+
+<owl:Class rdf:about="#LowTyrePressure">
+  <rdfs:subClassOf rdf:resource="#Fault"/>
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Car"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#tyrePressure"/>
+          <owl:someValuesFrom>
+            <rdfs:Datatype>
+              <owl:onDatatype rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+              <owl:withRestrictions>
+                <rdf:Description>
+                  <rdf:first>
+                    <rdf:Description>
+                      <xsd:maxExclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">28</xsd:maxExclusive>
+                    </rdf:Description>
+                  </rdf:first>
+                  <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                </rdf:Description>
+              </owl:withRestrictions>
+            </rdfs:Datatype>
+          </owl:someValuesFrom>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#needsVisit"/>
+      <owl:hasValue rdf:resource="#Tyres"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+</owl:Class>
+
+<owl:Class rdf:about="#ACProblem">
+  <rdfs:subClassOf rdf:resource="#Fault"/>
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Car"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#hasSymptom"/>
+          <owl:hasValue rdf:resource="#WeakAC"/>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#needsVisit"/>
+      <owl:hasValue rdf:resource="#AirCondition"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+</owl:Class>
+
+<owl:NamedIndividual rdf:about="#NoStart">
+  <rdf:type rdf:resource="#Symptom"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#DimLights">
+  <rdf:type rdf:resource="#Symptom"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#LowCoolant">
+  <rdf:type rdf:resource="#Symptom"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#BrakeSqueal">
+  <rdf:type rdf:resource="#Symptom"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#SoftBrakePedal">
+  <rdf:type rdf:resource="#Symptom"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#OilLightOn">
+  <rdf:type rdf:resource="#Symptom"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Vibration">
+  <rdf:type rdf:resource="#Symptom"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#BatteryLightOn">
+  <rdf:type rdf:resource="#Symptom"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#LowPower">
+  <rdf:type rdf:resource="#Symptom"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#HighFuelUse">
+  <rdf:type rdf:resource="#Symptom"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Misfire">
+  <rdf:type rdf:resource="#Symptom"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#WeakAC">
+  <rdf:type rdf:resource="#Symptom"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Electrical">
+  <rdf:type rdf:resource="#Workshop"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Cooling">
+  <rdf:type rdf:resource="#Workshop"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Brakes">
+  <rdf:type rdf:resource="#Workshop"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Engine">
+  <rdf:type rdf:resource="#Workshop"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Tyres">
+  <rdf:type rdf:resource="#Workshop"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#AirCondition">
+  <rdf:type rdf:resource="#Workshop"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Towing">
+  <rdf:type rdf:resource="#Workshop"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#AhmedCar">
+  <rdf:type rdf:resource="#Car"/>
+  <hasSymptom rdf:resource="#NoStart"/>
+  <hasSymptom rdf:resource="#DimLights"/>
+  <engineTemp rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">90</engineTemp>
+  <batteryVoltage rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">11.4</batteryVoltage>
+  <tyrePressure rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">32</tyrePressure>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#SaraCar">
+  <rdf:type rdf:resource="#Car"/>
+  <hasSymptom rdf:resource="#LowCoolant"/>
+  <engineTemp rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">115</engineTemp>
+  <batteryVoltage rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">12.6</batteryVoltage>
+  <tyrePressure rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">32</tyrePressure>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#OmarCar">
+  <rdf:type rdf:resource="#Car"/>
+  <hasSymptom rdf:resource="#BrakeSqueal"/>
+  <hasSymptom rdf:resource="#Vibration"/>
+  <engineTemp rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">90</engineTemp>
+  <batteryVoltage rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">12.6</batteryVoltage>
+  <tyrePressure rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">32</tyrePressure>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#MonaCar">
+  <rdf:type rdf:resource="#Car"/>
+  <engineTemp rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">90</engineTemp>
+  <batteryVoltage rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">12.6</batteryVoltage>
+  <tyrePressure rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">32</tyrePressure>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#AliCar">
+  <rdf:type rdf:resource="#Car"/>
+  <hasSymptom rdf:resource="#LowPower"/>
+  <hasSymptom rdf:resource="#HighFuelUse"/>
+  <engineTemp rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">90</engineTemp>
+  <batteryVoltage rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">12.6</batteryVoltage>
+  <tyrePressure rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">22</tyrePressure>
+</owl:NamedIndividual>
+
+
+</rdf:RDF>
